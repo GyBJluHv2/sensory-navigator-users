@@ -5,9 +5,9 @@ import (
 	"os"
 
 	"github.com/joho/godotenv"
-	"github.com/nasrulaev/sensory-navigator-users/internal/config"
-	"github.com/nasrulaev/sensory-navigator-users/internal/database"
-	"github.com/nasrulaev/sensory-navigator-users/internal/routes"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/config"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/database"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/routes"
 )
 
 // @title       Sensory Navigator — Users & Reviews API

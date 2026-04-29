@@ -4,8 +4,8 @@ import (
 	"errors"
 	"log"
 
-	"github.com/nasrulaev/sensory-navigator-users/internal/config"
-	"github.com/nasrulaev/sensory-navigator-users/internal/models"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/config"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/models"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"

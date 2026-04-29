@@ -3,10 +3,10 @@ package main
 import (
 	"log"
 
-	"github.com/nasrulaev/sensory-navigator-users/internal/auth"
-	"github.com/nasrulaev/sensory-navigator-users/internal/config"
-	"github.com/nasrulaev/sensory-navigator-users/internal/database"
-	"github.com/nasrulaev/sensory-navigator-users/internal/models"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/auth"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/config"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/database"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/models"
 	"gorm.io/gorm"
 )
 

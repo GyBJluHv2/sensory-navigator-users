@@ -6,10 +6,10 @@ import (
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"github.com/nasrulaev/sensory-navigator-users/internal/config"
-	"github.com/nasrulaev/sensory-navigator-users/internal/handlers"
-	"github.com/nasrulaev/sensory-navigator-users/internal/middleware"
-	"github.com/nasrulaev/sensory-navigator-users/internal/services"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/config"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/handlers"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/middleware"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/services"
 	"gorm.io/gorm"
 )
 

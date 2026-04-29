@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/nasrulaev/sensory-navigator-users/internal/auth"
-	"github.com/nasrulaev/sensory-navigator-users/internal/config"
-	"github.com/nasrulaev/sensory-navigator-users/internal/services"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/auth"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/config"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/services"
 )
 
 type AuthHandler struct {

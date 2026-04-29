@@ -5,9 +5,9 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/nasrulaev/sensory-navigator-users/internal/middleware"
-	"github.com/nasrulaev/sensory-navigator-users/internal/models"
-	"github.com/nasrulaev/sensory-navigator-users/internal/services"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/middleware"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/models"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/services"
 )
 
 type ReviewsHandler struct {

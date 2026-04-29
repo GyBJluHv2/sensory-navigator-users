@@ -1,4 +1,4 @@
-module github.com/nasrulaev/sensory-navigator-users
+module github.com/GyBJluHv2/sensory-navigator-users
 
 go 1.21
 

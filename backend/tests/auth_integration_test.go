@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nasrulaev/sensory-navigator-users/internal/config"
-	"github.com/nasrulaev/sensory-navigator-users/internal/database"
-	"github.com/nasrulaev/sensory-navigator-users/internal/routes"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/config"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/database"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/routes"
 	"github.com/stretchr/testify/assert"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
