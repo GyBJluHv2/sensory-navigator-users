@@ -27,6 +27,7 @@ func Migrate(db *gorm.DB) error {
 		&models.PlaceRef{},
 		&models.Review{},
 		&models.Favorite{},
+		&models.VerificationCode{},
 	)
 }
 

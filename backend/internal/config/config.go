@@ -20,10 +20,19 @@ type Config struct {
 	JWTAccessTTL   time.Duration
 	AllowedOrigins []string
 	BCryptCost     int
+
+	SMTPHost     string
+	SMTPPort     string
+	SMTPUser     string
+	SMTPPassword string
+	SMTPFrom     string
+	SMTPUseTLS   bool
+
+	VerificationTTL time.Duration
 }
 
 func Load() *Config {
-	cfg := &Config{
+	return &Config{
 		Port:           getenv("APP_PORT", "8081"),
 		DBHost:         getenv("DB_HOST", "localhost"),
 		DBPort:         getenv("DB_PORT", "5432"),
@@ -35,8 +44,16 @@ func Load() *Config {
 		JWTAccessTTL:   parseDuration(getenv("JWT_TTL", "168h")),
 		AllowedOrigins: []string{"*"},
 		BCryptCost:     atoi(getenv("BCRYPT_COST", "10")),
+
+		SMTPHost:     getenv("SMTP_HOST", ""),
+		SMTPPort:     getenv("SMTP_PORT", "587"),
+		SMTPUser:     getenv("SMTP_USER", ""),
+		SMTPPassword: getenv("SMTP_PASSWORD", ""),
+		SMTPFrom:     getenv("SMTP_FROM", "noreply@sensory-navigator.local"),
+		SMTPUseTLS:   getenv("SMTP_USE_TLS", "true") == "true",
+
+		VerificationTTL: parseDuration(getenv("VERIFICATION_TTL", "15m")),
 	}
-	return cfg
 }
 
 func (c *Config) DSN() string {

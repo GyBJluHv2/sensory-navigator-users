@@ -7,6 +7,7 @@ import (
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	"github.com/GyBJluHv2/sensory-navigator-users/internal/config"
+	"github.com/GyBJluHv2/sensory-navigator-users/internal/email"
 	"github.com/GyBJluHv2/sensory-navigator-users/internal/handlers"
 	"github.com/GyBJluHv2/sensory-navigator-users/internal/middleware"
 	"github.com/GyBJluHv2/sensory-navigator-users/internal/services"
@@ -27,7 +28,23 @@ func NewRouter(db *gorm.DB, cfg *config.Config) *gin.Engine {
 	userSvc := services.NewUserService(db, cfg)
 	reviewSvc := services.NewReviewService(db)
 
-	authH := handlers.NewAuthHandler(userSvc, cfg)
+	// Email-отправитель: stub в логи или реальный SMTP по env-конфигу.
+	var mailer email.Sender
+	if cfg.SMTPHost == "" {
+		mailer = email.LogSender{}
+	} else {
+		mailer = email.SMTPSender{
+			Host:     cfg.SMTPHost,
+			Port:     cfg.SMTPPort,
+			User:     cfg.SMTPUser,
+			Password: cfg.SMTPPassword,
+			From:     cfg.SMTPFrom,
+			UseTLS:   cfg.SMTPUseTLS,
+		}
+	}
+	verificationSvc := services.NewVerificationService(db, cfg, userSvc, mailer)
+
+	authH := handlers.NewAuthHandler(userSvc, verificationSvc, cfg)
 	usersH := handlers.NewUsersHandler(userSvc)
 	reviewsH := handlers.NewReviewsHandler(reviewSvc)
 
@@ -39,6 +56,9 @@ func NewRouter(db *gorm.DB, cfg *config.Config) *gin.Engine {
 
 	// Открытые маршруты авторизации
 	api.POST("/auth/register", authH.Register)
+	api.POST("/auth/register-request", authH.RequestRegister)
+	api.POST("/auth/register-confirm", authH.ConfirmRegister)
+	api.POST("/auth/resend-code", authH.ResendCode)
 	api.POST("/auth/login", authH.Login)
 
 	// Чтение отзывов и агрегаты — публичные (используются модулем карты)

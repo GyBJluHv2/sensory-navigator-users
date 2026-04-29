@@ -45,6 +45,14 @@ export const useAuthStore = defineStore("auth", () => {
     api.setToken(null);
   }
 
+  // applyToken используется на VerifyEmailView после успешной верификации
+  // кода, чтобы клиенту не приходилось делать повторный логин.
+  function applyToken(t: string, u: User): void {
+    token.value = t;
+    user.value = u;
+    api.setToken(t);
+  }
+
   async function fetchMe(): Promise<void> {
     if (!token.value) return;
     try {
@@ -70,6 +78,7 @@ export const useAuthStore = defineStore("auth", () => {
     login,
     register,
     logout,
+    applyToken,
     fetchMe,
     updateProfile,
     changePassword,

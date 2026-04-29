@@ -56,6 +56,7 @@ func (s *UserService) Register(in RegisterInput) (*models.User, error) {
 		CrowdPref:    3,
 		SmellPref:    3,
 		VisualPref:   3,
+		EmailVerified: true,
 	}
 	if err := s.db.Create(user).Error; err != nil {
 		return nil, err

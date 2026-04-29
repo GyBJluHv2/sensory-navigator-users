@@ -15,6 +15,7 @@ type User struct {
 	CrowdPref     int       `gorm:"default:3" json:"crowd_pref"`
 	SmellPref     int       `gorm:"default:3" json:"smell_pref"`
 	VisualPref    int       `gorm:"default:3" json:"visual_pref"`
+	EmailVerified bool      `gorm:"default:false;index" json:"email_verified"`
 	CreatedAt     time.Time `json:"created_at"`
 	UpdatedAt     time.Time `json:"updated_at"`
 }
@@ -55,4 +56,18 @@ type Favorite struct {
 	UserID    uint64    `gorm:"primaryKey" json:"user_id"`
 	PlaceID   uint64    `gorm:"primaryKey" json:"place_id"`
 	CreatedAt time.Time `json:"created_at"`
+}
+
+// VerificationCode хранит одноразовый код подтверждения email.
+type VerificationCode struct {
+	ID           uint64     `gorm:"primaryKey" json:"id"`
+	Email        string     `gorm:"index;size:255;not null" json:"email"`
+	CodeHash     string     `gorm:"size:60;not null" json:"-"`
+	PasswordHash string     `gorm:"size:60;not null" json:"-"`
+	Username     string     `gorm:"size:64;not null" json:"-"`
+	DisplayName  string     `gorm:"size:128" json:"-"`
+	Attempts     int        `gorm:"default:0" json:"-"`
+	ExpiresAt    time.Time  `gorm:"index;not null" json:"expires_at"`
+	UsedAt       *time.Time `json:"used_at"`
+	CreatedAt    time.Time  `json:"created_at"`
 }

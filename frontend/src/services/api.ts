@@ -72,6 +72,28 @@ export const auth = {
       method: "POST",
       body: JSON.stringify(input),
     }),
+  // Шаг 1 регистрации: проверка email + отправка 6-значного кода.
+  requestRegister: (input: {
+    email: string;
+    username: string;
+    password: string;
+    display_name?: string;
+  }) =>
+    request<{ status: string; expires_at: string }>("/api/auth/register-request", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  // Шаг 2: подтверждение кода → создание учётной записи и выдача JWT.
+  confirmRegister: (input: { email: string; code: string }) =>
+    request<AuthResponse>("/api/auth/register-confirm", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  resendCode: (input: { email: string }) =>
+    request<{ status: string; expires_at: string }>("/api/auth/resend-code", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
   login: (input: { email: string; password: string }) =>
     request<AuthResponse>("/api/auth/login", {
       method: "POST",
